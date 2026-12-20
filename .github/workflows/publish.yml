@@ -2,6 +2,7 @@ name: Publish NuGet
 
 permissions:
   contents: read
+  id-token: write
 
 on:
   push:
@@ -32,5 +33,5 @@ jobs:
       - name: Pack
         run: dotnet pack --no-restore --configuration Release
 
-      - name: Push to NuGet.org
-        run: dotnet nuget push "src/Klinkby.Booqr.Infrastructure.Generators/bin/Release/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Push to NuGet.org (trusted publishing)
+        run: dotnet nuget push "src/Klinkby.Booqr.Infrastructure.Generators/bin/Release/*.nupkg" --source https://api.nuget.org/v3/index.json --skip-duplicate
