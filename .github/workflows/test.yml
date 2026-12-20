@@ -23,7 +23,7 @@ jobs:
           global-json-file: global.json
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore --locked-mode
 
       - name: Lint (verify formatting)
         run: dotnet format --verify-no-changes --no-restore
