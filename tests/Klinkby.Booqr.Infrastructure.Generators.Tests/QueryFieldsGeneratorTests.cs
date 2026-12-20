@@ -23,13 +23,13 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "BookingRepository.g.cs");
 
-        Assert.Contains("private const string GetAllQuery", generated);
-        Assert.Contains("private const string GetByIdQuery", generated);
-        Assert.Contains("private const string InsertQuery", generated);
-        Assert.Contains("private const string UpdateQuery", generated);
-        Assert.Contains("private const string PatchQuery", generated);
-        Assert.Contains("private const string DeleteQuery", generated);
-        Assert.Contains("private const string UndeleteQuery", generated);
+        Assert.Contains("private const string GetAllQuery", generated, StringComparison.Ordinal);
+        Assert.Contains("private const string GetByIdQuery", generated, StringComparison.Ordinal);
+        Assert.Contains("private const string InsertQuery", generated, StringComparison.Ordinal);
+        Assert.Contains("private const string UpdateQuery", generated, StringComparison.Ordinal);
+        Assert.Contains("private const string PatchQuery", generated, StringComparison.Ordinal);
+        Assert.Contains("private const string DeleteQuery", generated, StringComparison.Ordinal);
+        Assert.Contains("private const string UndeleteQuery", generated, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -48,11 +48,11 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "BookingRepository.g.cs");
 
-        Assert.Contains("\"customerid,serviceid,notes\"", generated);
-        Assert.Contains("\"@customerid,@serviceid,@notes\"", generated);
-        Assert.Contains("customerid=@customerid,serviceid=@serviceid,notes=@notes", generated);
-        Assert.Contains("customerid = COALESCE(@customerid,customerid)", generated);
-        Assert.Contains("COALESCE(@customerid,customerid),COALESCE(@serviceid,serviceid),COALESCE(@notes,notes)", generated);
+        Assert.Contains("\"customerid,serviceid,notes\"", generated, StringComparison.Ordinal);
+        Assert.Contains("\"@customerid,@serviceid,@notes\"", generated, StringComparison.Ordinal);
+        Assert.Contains("customerid=@customerid,serviceid=@serviceid,notes=@notes", generated, StringComparison.Ordinal);
+        Assert.Contains("customerid = COALESCE(@customerid,customerid)", generated, StringComparison.Ordinal);
+        Assert.Contains("COALESCE(@customerid,customerid),COALESCE(@serviceid,serviceid),COALESCE(@notes,notes)", generated, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -71,12 +71,12 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "BookingRepository.g.cs");
 
-        Assert.Contains("SELECT id,customerid,serviceid,notes,created,modified,deleted FROM bookings", generated);
-        Assert.Contains("INSERT INTO bookings (customerid,serviceid,notes,created,modified,deleted)", generated);
-        Assert.Contains("UPDATE bookings SET customerid=@customerid,serviceid=@serviceid,notes=@notes,modified=@Modified", generated);
-        Assert.Contains("UPDATE bookings SET customerid = COALESCE(@customerid,customerid),serviceid = COALESCE(@serviceid,serviceid),notes = COALESCE(@notes,notes),modified = @Modified", generated);
-        Assert.Contains("UPDATE bookings SET deleted=@Now WHERE id=@Id AND deleted IS NULL", generated);
-        Assert.Contains("UPDATE bookings SET deleted=NULL WHERE id=@Id AND deleted IS NOT NULL", generated);
+        Assert.Contains("SELECT id,customerid,serviceid,notes,created,modified,deleted FROM bookings", generated, StringComparison.Ordinal);
+        Assert.Contains("INSERT INTO bookings (customerid,serviceid,notes,created,modified,deleted)", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE bookings SET customerid=@customerid,serviceid=@serviceid,notes=@notes,modified=@Modified", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE bookings SET customerid = COALESCE(@customerid,customerid),serviceid = COALESCE(@serviceid,serviceid),notes = COALESCE(@notes,notes),modified = @Modified", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE bookings SET deleted=@Now WHERE id=@Id AND deleted IS NULL", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE bookings SET deleted=NULL WHERE id=@Id AND deleted IS NOT NULL", generated, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -95,10 +95,10 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "ServiceRepository.g.cs");
 
-        Assert.Contains("\"name\"", generated);
-        Assert.Contains("\"@name\"", generated);
-        Assert.Contains("name=@name", generated);
-        Assert.DoesNotContain(",,", generated);
+        Assert.Contains("\"name\"", generated, StringComparison.Ordinal);
+        Assert.Contains("\"@name\"", generated, StringComparison.Ordinal);
+        Assert.Contains("name=@name", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain(",,", generated, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -119,7 +119,7 @@ public sealed class QueryFieldsGeneratorTests
         Diagnostic diagnostic = Assert.Single(result.Diagnostics);
         Assert.Equal("BQG001", diagnostic.Id);
         Assert.Equal(DiagnosticSeverity.Warning, diagnostic.Severity);
-        Assert.Contains("EmptyRepository", diagnostic.GetMessage());
+        Assert.Contains("EmptyRepository", diagnostic.GetMessage(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -156,8 +156,8 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string attributeSource = GetGeneratedSource(result, "QueryFieldsAttribute.g.cs");
 
-        Assert.Contains("public string[] Fields { get; } = fields;", attributeSource);
-        Assert.DoesNotContain("public string[] Fields = fields;", attributeSource);
+        Assert.Contains("public string[] Fields { get; } = fields;", attributeSource, StringComparison.Ordinal);
+        Assert.DoesNotContain("public string[] Fields = fields;", attributeSource, StringComparison.Ordinal);
     }
 
     private static GeneratorDriverRunResult RunGenerator(string source)
@@ -181,19 +181,20 @@ public sealed class QueryFieldsGeneratorTests
 
     private static string GetGeneratedSource(GeneratorDriverRunResult result, string hintName)
     {
-        GeneratedSyntaxResult generated = Assert.Single(
-            result.GeneratedTrees,
-            t => t.FilePath.EndsWith(hintName, StringComparison.Ordinal));
-        return generated.GetText().ToString();
+        GeneratorRunResult runResult = Assert.Single(result.Results);
+        GeneratedSourceResult generated = Assert.Single(
+            runResult.GeneratedSources,
+            s => s.HintName == hintName);
+        return generated.SourceText.ToString();
     }
 
-    private static ReferenceMetadata[] GetReferenceAssemblies()
+    private static MetadataReference[] GetReferenceAssemblies()
     {
         string trustedPlatformAssemblies = (string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!;
         return trustedPlatformAssemblies
             .Split(Path.PathSeparator)
             .Where(p => p.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
-            .Select(p => (ReferenceMetadata)MetadataReference.CreateFromFile(p))
+            .Select(p => (MetadataReference)MetadataReference.CreateFromFile(p))
             .ToArray();
     }
 }

@@ -57,27 +57,30 @@ public sealed class QueryFieldsGenerator : IIncrementalGenerator
         var classDecl = (ClassDeclarationSyntax)ctx.TargetNode;
         string className = classDecl.Identifier.Text;
 
-        string[] fields = [];
+        var sb = new StringBuilder(64);
         foreach (AttributeData attr in ctx.Attributes)
         {
             if (attr.AttributeClass?.MetadataName == AttributeClassName)
             {
                 ImmutableArray<TypedConstant> values = attr.ConstructorArguments[0].Values;
-                fields = new string[values.Length];
                 for (int i = 0; i < values.Length; i++)
                 {
-                    fields[i] = (string)(values[i].Value ?? string.Empty);
+                    if (i > 0)
+                    {
+                        sb.Append('\n');
+                    }
+                    sb.Append((string)(values[i].Value ?? string.Empty));
                 }
                 break;
             }
         }
 
-        return new QueryFieldsModel(className, new EquatableArray<string>(ImmutableArray.Create(fields)));
+        return new QueryFieldsModel(className, sb.ToString());
     }
 
     private static void GenerateClass(SourceProductionContext ctx, QueryFieldsModel model)
     {
-        EquatableArray<string> fields = model.Fields;
+        string[] fields = model.Fields.Length == 0 ? [] : model.Fields.Split('\n');
         if (fields.Length == 0)
         {
             ctx.ReportDiagnostic(Diagnostic.Create(EmptyFieldsRule, null, model.ClassName));
@@ -133,5 +136,5 @@ public sealed class QueryFieldsGenerator : IIncrementalGenerator
 
     private readonly record struct QueryFieldsModel(
         string ClassName,
-        EquatableArray<string> Fields);
+        string Fields);
 }
