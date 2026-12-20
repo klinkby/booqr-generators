@@ -1,12 +1,11 @@
-name: Run Tests
+name: Test
 
 permissions:
   contents: read
 
 on:
+  workflow_call:
   pull_request:
-    branches: [ "main" ]
-  push:
     branches: [ "main" ]
   workflow_dispatch:
 
@@ -26,11 +25,11 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore
 
-      - name: Verify formatting
+      - name: Lint (verify formatting)
         run: dotnet format --verify-no-changes --no-restore
 
       - name: Build
-        run: dotnet build --no-restore
+        run: dotnet build --no-restore --configuration Release
 
       - name: Test
-        run: dotnet test --no-build --verbosity normal
+        run: dotnet test --no-build --configuration Release --verbosity normal
