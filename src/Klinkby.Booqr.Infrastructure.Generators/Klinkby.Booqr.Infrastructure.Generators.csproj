@@ -8,6 +8,7 @@
         <IncludeBuildOutput>false</IncludeBuildOutput>
         <DevelopmentDependency>true</DevelopmentDependency>
         <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <NoWarn>$(NoWarn);RS2008</NoWarn>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -31,11 +32,6 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
         <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <AdditionalFiles Include="Properties\AnalyzerReleases.Shipped.md" />
-        <AdditionalFiles Include="Properties\AnalyzerReleases.Unshipped.md" />
     </ItemGroup>
 
     <ItemGroup>
