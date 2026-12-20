@@ -9,7 +9,7 @@ constants for the common CRUD queries, so they are built at compile time.
 ## Install
 
 ```xml
-<PackageReference Include="Klinkby.Booqr.Infrastructure.Generators" Version="2.0.0" PrivateAssets="all" />
+<PackageReference Include="Klinkby.Booqr.Infrastructure.Generators" Version="2.0.1" PrivateAssets="all" />
 ```
 
 ## Usage

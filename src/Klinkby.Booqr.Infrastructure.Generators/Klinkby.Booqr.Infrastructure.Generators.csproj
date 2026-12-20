@@ -17,7 +17,7 @@
         <AssemblyName>Klinkby.Booqr.Infrastructure.Generators</AssemblyName>
         <AssemblyTitle>Klinkby.Booqr.Infrastructure.Generators</AssemblyTitle>
         <PackageId>Klinkby.Booqr.Infrastructure.Generators</PackageId>
-        <PackageVersion>2.0.0</PackageVersion>
+        <PackageVersion>2.0.1</PackageVersion>
         <PackageIcon>generator.png</PackageIcon>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>
