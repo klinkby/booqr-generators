@@ -13,7 +13,7 @@ public sealed class QueryFieldsGenerator : IIncrementalGenerator
     private const string Namespace = "Klinkby.Booqr.Infrastructure.Repositories";
     private const string AttributeClassName = "QueryFieldsAttribute";
     private const string AttributeFullName = $"{Namespace}.{AttributeClassName}";
-    private const string GeneratorVersion = "2.0.0";
+    private const string GeneratorVersion = "2.0.1";
 
     private static readonly DiagnosticDescriptor EmptyFieldsRule = new(
         id: "BQG001",
