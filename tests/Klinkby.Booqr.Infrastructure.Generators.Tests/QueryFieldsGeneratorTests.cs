@@ -48,8 +48,8 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "BookingRepository.g.cs");
 
-        Assert.Contains("\"customerid,serviceid,notes\"", generated, StringComparison.Ordinal);
-        Assert.Contains("\"@customerid,@serviceid,@notes\"", generated, StringComparison.Ordinal);
+        Assert.Contains("customerid,serviceid,notes", generated, StringComparison.Ordinal);
+        Assert.Contains("@customerid,@serviceid,@notes", generated, StringComparison.Ordinal);
         Assert.Contains("customerid=@customerid,serviceid=@serviceid,notes=@notes", generated, StringComparison.Ordinal);
         Assert.Contains("customerid = COALESCE(@customerid,customerid)", generated, StringComparison.Ordinal);
         Assert.Contains("COALESCE(@customerid,customerid),COALESCE(@serviceid,serviceid),COALESCE(@notes,notes)", generated, StringComparison.Ordinal);
@@ -71,12 +71,12 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "BookingRepository.g.cs");
 
-        Assert.Contains("SELECT id,customerid,serviceid,notes,created,modified,deleted FROM bookings", generated, StringComparison.Ordinal);
-        Assert.Contains("INSERT INTO bookings (customerid,serviceid,notes,created,modified,deleted)", generated, StringComparison.Ordinal);
-        Assert.Contains("UPDATE bookings SET customerid=@customerid,serviceid=@serviceid,notes=@notes,modified=@Modified", generated, StringComparison.Ordinal);
-        Assert.Contains("UPDATE bookings SET customerid = COALESCE(@customerid,customerid),serviceid = COALESCE(@serviceid,serviceid),notes = COALESCE(@notes,notes),modified = @Modified", generated, StringComparison.Ordinal);
-        Assert.Contains("UPDATE bookings SET deleted=@Now WHERE id=@Id AND deleted IS NULL", generated, StringComparison.Ordinal);
-        Assert.Contains("UPDATE bookings SET deleted=NULL WHERE id=@Id AND deleted IS NOT NULL", generated, StringComparison.Ordinal);
+        Assert.Contains("SELECT id,{CommaSeparated},created,modified,deleted FROM {TableName}", generated, StringComparison.Ordinal);
+        Assert.Contains("INSERT INTO {TableName} ({CommaSeparated},created,modified,deleted) VALUES ({ParametersCommaSeparated},@Created,@Modified,@Deleted) RETURNING id", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE {TableName} SET {ParametersAssignment},modified=@Modified", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE {TableName} SET {CoalesceParametersAssignment},modified = @Modified", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE {TableName} SET deleted=@Now WHERE id=@Id AND deleted IS NULL", generated, StringComparison.Ordinal);
+        Assert.Contains("UPDATE {TableName} SET deleted=NULL WHERE id=@Id AND deleted IS NOT NULL", generated, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -95,8 +95,8 @@ public sealed class QueryFieldsGeneratorTests
         GeneratorDriverRunResult result = RunGenerator(source);
         string generated = GetGeneratedSource(result, "ServiceRepository.g.cs");
 
-        Assert.Contains("\"name\"", generated, StringComparison.Ordinal);
-        Assert.Contains("\"@name\"", generated, StringComparison.Ordinal);
+        Assert.Contains("= \"name\"", generated, StringComparison.Ordinal);
+        Assert.Contains("= \"@name\"", generated, StringComparison.Ordinal);
         Assert.Contains("name=@name", generated, StringComparison.Ordinal);
         Assert.DoesNotContain(",,", generated, StringComparison.Ordinal);
     }

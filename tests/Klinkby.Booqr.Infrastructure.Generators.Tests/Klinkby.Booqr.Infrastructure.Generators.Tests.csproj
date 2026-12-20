@@ -5,6 +5,7 @@
         <OutputType>Exe</OutputType>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <NoWarn>$(NoWarn);CA1707;CA1305</NoWarn>
     </PropertyGroup>
 
     <ItemGroup Label="Nuget references">
