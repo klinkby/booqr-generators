@@ -49,7 +49,7 @@ public sealed class QueryFieldsGenerator : IIncrementalGenerator
                 static (node, _) => node is ClassDeclarationSyntax { AttributeLists.Count: > 0 },
                 static (ctx, _) => ExtractModel(ctx));
 
-        context.RegisterImplementationSourceOutput(models, GenerateClass);
+        context.RegisterSourceOutput(models, GenerateClass);
     }
 
     private static QueryFieldsModel ExtractModel(GeneratorAttributeSyntaxContext ctx)
@@ -99,7 +99,7 @@ public sealed class QueryFieldsGenerator : IIncrementalGenerator
             if (i > 0)
             {
                 commaSeparated.Append(',');
-                parametersCommaSeparated.Append(",@");
+                parametersCommaSeparated.Append(',');
                 parametersAssignment.Append(',');
                 coalesceAssignment.Append(',');
                 coalesceValues.Append(',');

@@ -49,9 +49,8 @@ public sealed class QueryFieldsGeneratorTests
         string generated = GetGeneratedSource(result, "BookingRepository.g.cs");
 
         Assert.Contains("customerid,serviceid,notes", generated, StringComparison.Ordinal);
-        Assert.Contains("@customerid", generated, StringComparison.Ordinal);
-        Assert.Contains("@serviceid", generated, StringComparison.Ordinal);
-        Assert.Contains("@notes", generated, StringComparison.Ordinal);
+        Assert.Contains("@customerid,@serviceid,@notes", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("@@", generated, StringComparison.Ordinal);
         Assert.Contains("customerid=@customerid,serviceid=@serviceid,notes=@notes", generated, StringComparison.Ordinal);
         Assert.Contains("customerid = COALESCE(@customerid,customerid)", generated, StringComparison.Ordinal);
         Assert.Contains("COALESCE(@customerid,customerid),COALESCE(@serviceid,serviceid),COALESCE(@notes,notes)", generated, StringComparison.Ordinal);
